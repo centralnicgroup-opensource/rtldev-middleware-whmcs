@@ -1,3 +1,136 @@
+## 30.15.5 (2026-11-30)
+
+### Upgrade Notes
+
+* **CNIC Domain Search Addon:** a custom Domain Search theme copied from 30.15.4 or earlier still shows the visitor switch
+"Show domain suggestion based on my location" in html_components/Container/Search/additional-config.html.
+It has no effect: remove it from your copy. The lookup provider's "Consider customer's ip address" decides.
+
+Refs: RSRMID-3174
+* **CNIC Domain Search Addon:** A custom theme copied from the v2 theme now runs like v2:
+it gets the v2 fonts, the appearance settings, sorting by price and the
+hidden page title and breadcrumb. Check its look after the update, and
+set "base": "v1" in its theme.json to keep the previous behaviour.
+
+Refs: RSRMID-3174
+
+
+### Bug Fixes
+
+* **CNIC Domain Search Addon:** apply the lookup provider's suggestion settings to name ideas 
+
+  The lookup provider settings for suggestions (numbers, dashes, IDNs, the
+  content filter, the client's IP address and language) didn't reach the
+  addon's suggestions: WHMCS passes them only when it calls the registrar
+  itself, so the addon requested every suggestion with all of them off. The
+  addon now loads them; its own TLDs and paging still replace the lookup
+  provider's TLD selection and maximum number of suggestions. The search
+  option "Show domain suggestion based on my location" is gone: it never had
+  an effect, and the lookup provider's "Consider customer's ip address"
+  decides that now.
+* **CNIC Domain Search Addon:** check at most 10 domains per bulk transfer, as the page says 
+
+  The transfer texts promise "Up to 10 domains", but a bulk transfer checked
+  every line at once, each with a cart call of its own. A search now checks
+  the first 10 domains, lists the others and puts them back into the input,
+  one per line, for the next search. An empty line between the domains no
+  longer makes the search fail.
+
+  Refs: RSRMID-3174
+* **CNIC Domain Search Addon:** explain the transfer format in Portuguese, not German 
+
+  The Brazilian Portuguese texts showed the German help for the transfer
+  input's format.
+
+  Refs: RSRMID-3174
+* **CNIC Domain Search Addon:** keep text in the brand colour readable in the dark appearance 
+
+  The v2 theme colours links, outline buttons and other accents with the
+  reseller's brand colour. Picked for a light page, it is usually dark and
+  nearly vanished on the dark surfaces, e.g. the "Whois lookup" link of a
+  taken domain. Text now takes --ds-brand-text: the brand colour, and in the
+  dark appearance the dark palette's readable accent. Fills keep the brand
+  colour.
+
+  Refs: RSRMID-3212
+* **CNIC Domain Search Addon:** make "Suppress .com and .net tlds" work on name ideas 
+
+  The switch is offered on Name ideas, but only the Search tab's handler read
+  it, into a suggestion setting nothing used any more. Name ideas now leave
+  out .com and .net; a .com or .net domain typed in full is still checked.
+
+  Refs: RSRMID-3210
+* **CNIC Domain Search Addon:** run a custom theme like the shipped theme it was copied from 
+
+  With a custom theme path set, the addon ran the theme like v1, also a copy
+  of the v2 theme: it lost the v2 fonts, the appearance settings, sorting by
+  price and the hidden page title and breadcrumb, and a template the copy
+  lacked broke its part of the page. A custom theme now runs like its base,
+  the shipped theme it was copied from: "base" in its theme.json, else
+  detected from its files (css/design-system.css is v2, css/style.css v1;
+  with both, the v1-only template Container/Search/checkout-btn.html
+  decides), else the Client theme setting. A template, text, font or main
+  stylesheet the copy lacks loads from the shipped theme of that base,
+  cached per addon version, so it follows updates. The settings show the
+  base found under Custom theme path, also a stored path that leads to no
+  theme, and the rows of one theme only follow it. The shipped themes have
+  new versions, so browsers load their changed templates and texts.
+* **CNIC Domain Search Addon:** show the search page's default of Include taken domains in settings 
+
+  Until the setting is saved, the v2 theme hides taken domains, and the v1
+  theme and a custom theme show them, but the settings showed it on for all.
+  Both now read the same value, and the toggle follows a change of the
+  client theme or the custom theme path while the setting is unsaved.
+
+  Refs: RSRMID-3174
+* **CNIC Domain Search Addon:** show the sticky mobile menu setting only for the v1 theme 
+
+  Only the v1 theme has a sticky tab menu on mobile; the v2 theme shows a
+  section selector instead. The setting is now listed as a v1 setting and
+  hidden while the v2 theme runs, like the other settings of one theme only.
+
+  Refs: RSRMID-3174
+* **CNIC Domain Search Addon:** show the transfer check's outcome on transfer rows, in input order 
+
+  The Transfer tab checks no availability, so every row was built as
+  registered: each one said "This domain is already taken" and "Taken", even
+  next to WHMCS' "You cannot transfer a domain that isn't registered", and a
+  transfer in the cart said "It's available". The rows now say whether the
+  transfer is being checked, is in the cart, or can't be done, with no status
+  word, and keep the order the domains were entered in instead of being
+  sorted by name. A domain whose transfer is in the cart says "Ready to
+  transfer" on the other tabs too.
+
+  Refs: RSRMID-3209
+* **CNIC Domain Search Addon:** take a transfer's auth code only from the word after its domain 
+
+  The transfer input stored each domain with its own name as the code until
+  a code followed. A domain typed in upper case or as punycode then didn't
+  match its name and was sent with itself as the code, without the "no
+  transfer code" message. Now the word after a domain is its code; a dotted
+  one only counts as the next domain if it ends in a TLD we sell, as codes
+  may contain dots. Further words up to the next domain are ignored, a
+  domain entered twice keeps its code, and a domain that can't be read is
+  left out together with its code.
+
+  Refs: RSRMID-3174
+* **CNIC Domain Search Addon:** take search terms as entered, title the page in the client's language 
+
+  The search page passed the posted values through PHP's FILTER_SANITIZE_STRING,
+  deprecated since PHP 8.1, on top of the HTML encoding WHMCS applies to every
+  request value, and three places decoded the result again. It now restores
+  the search terms, name idea candidates and paging cursors as entered, once;
+  the other values stay as WHMCS encodes them. Search logs, in the activity
+  log and through a cnic_logSearch hook, get the terms HTML-escaped. A search
+  posted from WHMCS' own domain form with its Transfer button opened the
+  Search tab instead of the Transfer tab, and a search term with "&" lost its
+  rest on the way. The page title came from the v1 theme's texts and was
+  empty for a language without a file of its own, e.g. French or WHMCS'
+  "portuguese"; it now comes from the active theme's texts in WHMCS' active
+  language, the language override included, and falls back to English.
+
+  Refs: RSRMID-3174
+
 ## 30.15.4 (2026-11-30)
 
 ### Upgrade Notes
