@@ -1,3 +1,75 @@
+## 30.15.4 (2026-11-30)
+
+### Upgrade Notes
+
+* **CNIC Domain Search Addon:** The Marketplace tab of the Domain Search addon is now shown only while premium domains are enabled in WHMCS (Configuration > System Settings > Domain Pricing). If you sell aftermarket domains, turn premium domains on there, or the Marketplace stays hidden. Aftermarket orders paid while premium domains were off fail at registration: cancel and refund them, and the client orders again.
+
+Refs: RSRMID-3182, RSRMID-3183
+
+
+### Bug Fixes
+
+* **CNIC Domain Search Addon:** name the lookup provider as in WHMCS' list of registrars 
+
+  The Lookup Provider section said "IS CentralNic Reseller" for every one of
+  our registrar modules, also for a wrapper such as cnic2, and didn't name
+  any other provider. It now names the configured one as WHMCS' list of
+  registrars does, e.g. "CNR 2 v30.15.2" or "Standard WHOIS" (another
+  vendor's registrar by its module name), and follows a change made in the
+  Choose Lookup Provider dialog at once. One of our modules counts as lookup
+  provider only while WHMCS uses a registrar for lookups.
+
+  Refs: RSRMID-3205
+* **CNIC Domain Search Addon:** show suggestions and TLD prices again on PHP 8 
+  - Domain suggestions failed with an internal server error for every
+    search: the registrar lists a few TLDs with a leading dot (e.g. ".it"),
+    which made the IDN conversion throw on PHP 8. Such entries are now read
+    without the dot.
+  - The TLD price list failed when a TLD has no price for its first
+    registration period. Such a TLD is now left out, as one without a
+    register or renew price always was.
+
+  Refs: RSRMID-3204
+* **CNIC Domain Search Addon:** show the Marketplace only with premium domains, keep category flags 
+  - Aftermarket domains are sold as premium domains: the Marketplace tab,
+    the aftermarket search and the admin's Aftermarket feature now follow
+    WHMCS' Premium Domains setting, also when it is turned off under Domain
+    Pricing. While it is off, the admin shows Aftermarket off and disabled,
+    and its stored state and position are kept: turned on again, the
+    Marketplace comes back after the feature it followed.
+  - Turning premium domains off with the addon's own toggle also switches
+    Aftermarket off, and so does choosing a lookup provider without premium
+    support in the addon, as WHMCS' own dialog does.
+  - Editing a category no longer drops its "active by default" flag, and
+    categories edited before count as active by default again; the client
+    search no longer fails on such a category. A blank category name is
+    refused, and saving a category without changes no longer reports a
+    failure.
+  - Feature moves stay as made while they are saved, and quick moves are
+    saved in the order made.
+  - A setting switch whose save failed goes back to its stored state, and
+    the admin area tells why Aftermarket stays off or is hidden.
+* **CNIC Registrar Module:** buy an aftermarket domain only at the price the client was charged 
+  - An aftermarket purchase without a known price (no bid stored at checkout
+    and no premium cost from WHMCS) is refused before any API call, instead
+    of being sent with BID=0.00 and rejected after the client had paid.
+  - An aftermarket order that records no premium cost is refused instead of
+    being bought at the seller's price: most likely Premium Domains was off
+    in WHMCS when the domain was added to the cart, so the client paid the
+    regular fee. The error says to check the invoice and, if so, to cancel
+    and refund the order and have the client order again with premium
+    domains on: re-pricing the order doesn't help.
+
+  Refs: RSRMID-3183
+* **CNIC Registrar Module:** let an aftermarket domain into the cart only while premium is on 
+
+  The add-to-cart check made a listed domain orderable whenever its price was
+  in the session, also from a search made before Premium Domains was turned
+  off. Such a domain now shows as taken, as the cart would charge the
+  regular fee.
+
+  Refs: RSRMID-3183
+
 ## 30.15.3 (2026-11-27)
 
 ### Bug Fixes
