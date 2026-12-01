@@ -1,3 +1,23 @@
+## 30.15.6 (2026-12-01)
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** show premium domains as taken if WHMCS lacks their price's currency 
+
+  If the currency of a premium price (the CNR account currency) wasn't
+  configured in WHMCS, the availability check failed for its whole batch
+  of up to 32 TLDs: every result fell back to WHOIS without pricing, so an
+  available premium domain was offered at the regular TLD price (GitHub
+  issue 272), and the results before the failing one were listed twice.
+
+  Now only that domain is affected: it is reported as reserved, so WHMCS
+  offers it neither for registration nor for transfer at the regular TLD
+  price. The admin is notified as set in Incident Notification Mode, at
+  most once a day per currency and registrar. Any other failure while
+  checking one domain now affects only that domain as well.
+
+  Refs: RSRMID-3165
+
 ## 30.15.5 (2026-11-30)
 
 ### Upgrade Notes
