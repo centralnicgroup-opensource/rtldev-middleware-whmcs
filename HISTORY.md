@@ -1,3 +1,21 @@
+## 30.15.7 (2026-12-01)
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** return no premium price to WHMCS if it lacks the price's currency 
+
+  WHMCS' GetPremiumPrice got the premium cost prices in the CNR account
+  currency even if WHMCS lacks that currency. WHMCS then takes the amount
+  in its default currency, e.g. 11,819 EUR as 11,819 USD. No known WHMCS
+  function uses it today; this is a safeguard.
+
+  GetPremiumPrice now returns no price in that case, as the IBS module
+  does, and the activity log names the currency to add, at most once a
+  day per currency and registrar. The Domain Monitoring and Domain Import
+  addons still name the missing currency themselves.
+
+  Refs: RSRMID-3213
+
 ## 30.15.6 (2026-12-01)
 
 ### Bug Fixes
