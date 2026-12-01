@@ -1,3 +1,16 @@
+## 30.15.8 (2026-12-01)
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** retry an owner change as a trade on .pt, .es, .gr and .hk too 
+
+  An owner change on .pt, .es, .gr and .hk that the registry only accepts
+  as a trade failed with an error. It's now repeated as a trade, as on
+  .se, .nu, .lu and .it. On these TLDs any change of the owner's data is
+  processed as a trade, even a phone number, and may be billable.
+
+  Refs: RSRMID-3193
+
 ## 30.15.7 (2026-12-01)
 
 ### Bug Fixes
