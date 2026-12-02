@@ -1,3 +1,37 @@
+## 30.15.9 (2026-12-02)
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** stop the PHP warning on every client area page except clientarea.php 
+
+  The module's client area footer runs on every page, but WHMCS sets the
+  client area action only on clientarea.php, and most pages have no
+  action or domain id either. Reading them without a default raised an
+  "Undefined array key" warning on the cart, the homepage, the domain
+  search and other pages. They now default to empty, and the domain's
+  registrar is only looked up when there is a domain id.
+
+  Refs: RSRMID-3207
+* **CNIC Registrar Module:** warn about DNSSEC only when disabling DNS Management 
+
+  On the domain addons page, disabling ID Protection or Email Forwarding
+  of a DNSSEC-signed domain showed the warning meant for disabling DNS
+  Management, after a needless DNS zone lookup at the registry. The
+  warning and the lookup now happen only when DNS Management is disabled.
+
+  Refs: RSRMID-3207
+
+
+### Performance Improvements
+
+* **CNIC Registrar Module:** no development-environment check on every page 
+
+  Admin and client area pages no longer resolve the WHMCS System URL's
+  host on every load to detect our development environment, and no longer
+  carry development-only JavaScript in their footer.
+
+  Refs: RSRMID-3207
+
 ## 30.15.8 (2026-12-01)
 
 ### Bug Fixes
