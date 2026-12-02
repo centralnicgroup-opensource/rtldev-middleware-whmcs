@@ -1,3 +1,21 @@
+## 30.15.10 (2026-12-02)
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** explain a pending trade instead of "536 Domain already flagged" 
+
+  While a trade of the domain is still pending (e.g. a .lu trade, approved by
+  the admin contact), a further owner change fails on the ACCEPT-TRADE=1 retry
+  with "536 Domain already flagged for transfer". The contact save now tells
+  the client and admin that an owner change of the domain is still pending, for
+  .lu that the domain's admin contact approves it by email. Only when
+  StatusDomainTransfer reports the pending transfer as TRADE: a move to another
+  CNR reseller account (USERTRANSFER) gets the same 536 and keeps the API's
+  text. The admin area's transfer status no longer warns when the API returns
+  no TRANSFERSTATUS.
+
+  Refs: RSRMID-3218
+
 ## 30.15.9 (2026-12-02)
 
 ### Bug Fixes
