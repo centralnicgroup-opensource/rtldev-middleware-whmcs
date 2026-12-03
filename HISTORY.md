@@ -1,3 +1,48 @@
+## 30.15.11 (2026-12-03)
+
+### Upgrade Notes
+
+* **CNIC Registrar Module:** run the TLD & Pricing Sync again to import the corrected terms, and check the activity log afterwards.
+
+Refs: RSRMID-3161
+
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** import all registration and renewal terms in the TLD & pricing sync 
+
+  The sync read term ranges ("1-10y") as no terms and dropped the
+  registration terms of every TLD with explicit renewal, so about 1,000
+  extensions came in with 1 year only. A TLD now gets the terms it can be
+  both registered and renewed for (e.g. 1 to 9 years for .org), and 1 year
+  if it renews automatically every year (.de, .nl).
+
+  A TLD without any such term (e.g. .pa, .net.bd, .gi, .tt) doesn't fit
+  WHMCS' single list of terms and is left out; set it up by hand. TLDs with
+  a setup fee now get all their terms instead of the shortest only: WHMCS
+  multiplies the setup fee by the term, so registrations of more than 1 year
+  are priced above the cost.
+
+  After each sync, the WHMCS activity log names the TLDs with a setup fee
+  and a term above 1 year, and every TLD left out, with the reason: no
+  fitting term, a zone the API's zone information doesn't know, a price
+  that couldn't be converted to the default currency (e.g. .ae and .qa,
+  which were dropped silently before), or a failed API call. An unchanged
+  list is logged at most once a day.
+
+  A failed API call no longer makes the sync process the previous group of
+  30 zones again, and an unknown zone named differently in the error
+  message no longer makes it retry until PHP's time limit. TLD lists with
+  an empty label are skipped instead of ending the whole sync.
+* **CNIC Registrar Module:** stop the TLD & pricing sync failing on the .it zone 
+
+  QueryZoneList lists the TLD of some zones with a leading dot (".it" on OT&E
+  and LIVE, ".lt" on OT&E). The IDN conversion failed on the empty label in
+  front of it, which ended the whole sync, on LIVE too. The dot is now dropped
+  before the conversion.
+
+  Refs: RSRMID-3161
+
 ## 30.15.10 (2026-12-02)
 
 ### Bug Fixes
