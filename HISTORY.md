@@ -1,3 +1,32 @@
+## 30.15.12 (2026-12-04)
+
+### Upgrade Notes
+
+* **CNIC Registrar Module:** if you sell .name or .cn, run the TLD & Pricing Sync again to import their corrected prices and terms.
+
+Refs: RSRMID-3232
+
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** import .cn, .name and .tw from their main zone in the TLD & pricing sync 
+
+  Some TLDs have a second zone for part of their domain names: cnidn and
+  twidn hold the IDNs under .cn and .tw, name_thirdlevel the third-level
+  names under .name. The zone list names the TLD for both zones, and the
+  sync imported the TLD from the one listed last, so on LIVE .name came in
+  at the third-level price (9.64 instead of 13.74 USD, below the cost of a
+  second-level .name) and .cn at the IDN price with 1 to 5 years (34.06
+  instead of 24.72 USD, 1 to 10 years).
+
+  Each TLD is now imported from its main zone, the zone named like it. The
+  other zones drop the TLD, and one left without a TLD is left out of the
+  sync. A TLD whose main zone has no usable price isn't imported at
+  another zone's price: the activity log lists it as left out. A TLD
+  listed by several zones without a main zone is imported from the first
+  of them the sync can import, and the activity log names it with that
+  zone; no TLD needs that today.
+
 ## 30.15.11 (2026-12-03)
 
 ### Upgrade Notes
