@@ -1,3 +1,28 @@
+## 30.15.13 (2026-12-04)
+
+### Upgrade Notes
+
+* **CNIC Registrar Module:** If "Enable DNSSEC automatically" is ticked in the DNS Manager addon settings, new DNS zones are now signed with DNSSEC, including those created outside the DNS Manager (DNS management activated after a transfer, email forwarding). Untick it to keep new zones unsigned.
+
+Refs: RSRMID-3172
+
+
+### Bug Fixes
+
+* **CNIC DNS Manager Addon:** show Web Forwarding only with DNS management, fix the breadcrumb link 
+
+  The Web Forwarding sidebar entry showed for every cnic/ibs/moniker domain and led
+  domains without DNS management back to the domain list. It now shows only for
+  domains with DNS management. The last breadcrumb item linked to an empty domain id.
+
+  Refs: RSRMID-3172
+* **CNIC Registrar Module:** sign new DNS zones when "Enable DNSSEC automatically" is ticked 
+
+  The DNS Manager addon setting was compared with "1", but WHMCS stores a ticked
+  yes/no setting as "on", so new zones were never signed. It now applies to every
+  new DNS zone while the DNS Manager addon is active, also to zones created when
+  DNS management is activated after a transfer or for email forwarding.
+
 ## 30.15.12 (2026-12-04)
 
 ### Upgrade Notes
