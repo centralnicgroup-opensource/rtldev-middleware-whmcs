@@ -1,3 +1,41 @@
+## 30.15.15 (2026-12-07)
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** add URL and FRAME records to a new DNS zone too 
+
+  Saving DNS records for a domain without a DNS zone creates the zone, but the URL and FRAME records
+  (web forwardings) were left out, e.g. those of a DNS template applied right after the registration.
+  They are added now as well.
+
+  Refs: RSRMID-3175
+* **CNIC Reseller DNS Addon:** apply the template of the product of the domain's hosting service 
+
+  A template assigned to hosting products was looked up with the service ID instead of the product
+  ID, so domains got the default template or another product's template. The template now comes
+  from the product of the domain's client's hosting service for the domain: of several services,
+  the newest one whose product has a template, else the newest one; services of other clients and
+  cancelled, terminated or fraud services don't count. `%ip%` uses the IP address of the same
+  service, and is skipped without PHP warnings when there is none. Bulk Apply now passes the
+  domain's ID, so an older domain entry of the same name no longer gets in the way, and a domain
+  that no longer exists is logged as ERROR. MX records without a priority no longer raise PHP
+  warnings.
+
+  Refs: RSRMID-3175
+* **CNIC Reseller DNS Addon:** let unticking all products remove them from a template 
+
+  Saving a template with no product ticked kept its earlier product assignments. Now the template
+  is no longer assigned to any product.
+
+  Refs: RSRMID-3175
+* **CNIC Reseller DNS Addon:** list only domains of the CentralNic Reseller modules in Bulk Apply 
+
+  Bulk Apply also listed domains of the Internet.bs and Moniker modules, and applying a template
+  to them always ended with ERROR. It now lists the domains of the cnic registrar module and its
+  wrappers only.
+
+  Refs: RSRMID-3175
+
 ## 30.15.14 (2026-12-07)
 
 ### Upgrade Notes
