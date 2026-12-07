@@ -1,3 +1,103 @@
+## 30.15.14 (2026-12-07)
+
+### Upgrade Notes
+
+* **CNIC Pricing Import Addon:** If you had configurable options of your own before importing SSL certificates, check them under
+Configurable Options. Earlier imports may have renamed one of your option groups to "<provider> <certificate> Options",
+changed the maximum quantity of its options or changed their prices. After the update, the activity log names, under
+"[cnic] Products & Pricing Import", the options to check, hide or delete. Then run the SSL import again for the
+certificates you sell.
+Refs: RSRMID-3173
+* **CNIC Pricing Import Addon:** If you imported SSL certificates with Round to Next or a fixed margin, run the SSL import again for
+the certificates you sell, or hide the "Additional Domains (SAN)" options of certificates without additional domains
+under Configurable Options by hand.
+
+Refs: RSRMID-3173
+
+
+### Bug Fixes
+
+* **CNIC Pricing Import Addon:** correct the rounding and margin of new prices in the import list 
+  - Configurable options of SSL certificates (additional domains) are rounded by their own
+    cents, not by those of the certificate: 3.70 with "x.49" became 3.49, now 4.49.
+  - Prices already ending in the chosen cents no longer go up by a whole unit: 110.00 with
+    "x.00" showed 111.00 and 210.99 with "x.99" showed 211.99 (floating point), and that price
+    was imported.
+  - Certificates without additional domains no longer get a configurable option for them:
+    with rounding or a fixed margin, the list priced their option from the rounding or the
+    margin alone, and the import created a paid option from it.
+  - The new margin showed NaN% or Infinity% for a product with a cost of 0; it now shows 0 %,
+    as the current margin does.
+  - After an import with "No Rounding", the form shows it selected again.
+
+  Refs: RSRMID-3173
+* **CNIC Pricing Import Addon:** hide the SAN option of certificates without additional domains 
+
+  Earlier imports created an "Additional Domains (SAN)" option for SSL certificates that support
+  no additional domains, priced from the margin or rounding alone, and WHMCS allows an unlimited
+  quantity of it. Importing such a certificate again now hides that option from the order form;
+  existing services keep their values.
+* **CNIC Pricing Import Addon:** keep the cents of all prices with "No Rounding" 
+
+  With "Apply rounding to all currencies" on, "No Rounding" cut every price down to its whole
+  number (12.49 became 12.00), in the default currency and in all others: the form posts -1 for
+  it, and roundPrice() treated that as a rounding ending. It now only converts, to the cent.
+
+  Refs: RSRMID-3173
+* **CNIC Pricing Import Addon:** keep the monthly prices you set up on imported products 
+
+  Price updates without "Enable monthly pricing" (all SSL imports, cPanel imports with the
+  switch off) disabled the monthly billing cycle of existing products. They now leave it as
+  configured, as the docs say.
+
+  Refs: RSRMID-3173
+* **CNIC Pricing Import Addon:** name the missing server module and drop VPS from the description 
+  - A missing CNIC SSL or cPanel Hosting server module is reported as missing, with the folder
+    to upload it to, instead of asking to "install and activate" it (server modules have no
+    activation).
+  - The addon description and the Marketplace listing no longer mention VPS products, which the
+    addon doesn't import.
+
+  Refs: RSRMID-3173
+* **CNIC Pricing Import Addon:** open the SSL and cPanel lists with products without an annual price 
+
+  The list failed with a TypeError when an imported product had no annual price in the default
+  currency: no pricing row (WHMCS' AddProduct API creates none without prices, and adding a
+  currency creates none for existing products) or the annual billing cycle disabled. Such a
+  product now shows "-" as its current price and margin; an import sets its prices.
+
+  Refs: RSRMID-3173
+* **CNIC Pricing Import Addon:** price SSL SAN options where WHMCS reads them 
+  - The import writes the prices of the "Additional Domains (SAN)" options where WHMCS reads
+    them. Until now, on installs with configurable options of their own, the option showed for
+    free or at another option's price in the order form, and imports renamed one of the
+    admin's option groups, changed the quantity limits of its options and added prices to it.
+  - The update repairs the SAN prices written so far, once. It changes only SAN options the
+    import created, keeps prices set in WHMCS, and names in the activity log the options to
+    check. SSL imports wait until the repair has run.
+  - Imports change only the product's own SAN options and option group. A SAN option deleted
+    in WHMCS, or left without a sub-option, is created again in the product's group. Groups
+    other products link keep their name and get no SAN options. Options of your own in the
+    group keep their quantity limit.
+  - A SAN option you hid stays hidden when an import updates its price.
+  - The SSL list shows "-" for a SAN option without an annual price.
+  - The CNIC modules' upgrade steps run once, also when several admin pages load at the same
+    time or a request ends early, and a failing step no longer stops the others.
+* **CNIC Pricing Import Addon:** set monthly cPanel prices to a twelfth of the annual price 
+
+  With "Apply rounding to all currencies" on, the monthly price was rounded up to the chosen
+  ending as well, so a year paid monthly cost up to 12 times the ending more (120.00 a year
+  with x.99: 10.99 a month instead of 10.00). The ending now applies to the annual price only;
+  monthly prices go down to the exact twelfth with the next import.
+
+  Refs: RSRMID-3173
+* **CNIC Pricing Import Addon:** stop the warnings of imports with switches off 
+
+  Imports with "Generate product descriptions", "Enable monthly pricing" or automatic setup off
+  logged an "Undefined array key" warning per product.
+
+  Refs: RSRMID-3173
+
 ## 30.15.13 (2026-12-04)
 
 ### Upgrade Notes
