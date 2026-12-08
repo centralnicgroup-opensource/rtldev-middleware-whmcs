@@ -1,3 +1,30 @@
+## 30.15.18 (2026-12-08)
+
+### Bug Fixes
+
+* **CNIC Domain Import Addon:** clear errors for premium domains and new clients, default client language 
+  - Importing a premium domain whose registrar module has no premium pricing shows "Unable to import: The
+    registrar module doesn't support premium domains." instead of an untranslated message.
+  - When the registrar can't return the registrant, the import shows the registrar's error instead of
+    "Registrant has no Email Address assigned.".
+  - When WHMCS can't create the client, its error message (or a translated one) is shown, and the domain can be
+    retried.
+  - Clients created by the import get the WHMCS default language instead of always English.
+  - Creating a client no longer writes PHP warnings to the log, and error texts are shown as text, not as HTML.
+
+  Refs: RSRMID-3179
+* **CNIC Domain Monitoring Addon:** price review of failed registrations, right action, no debug console 
+  - For a failed premium registration, the price review shows the registration cost and stores it as the
+    domain's cost, so the retried registration uses the current price; before, the transfer cost was stored. It
+    can be applied only when the registrar returned that cost.
+  - After a price review, the addon asks to retry the pending registration, transfer or renewal; registrations
+    were called transfers.
+  - A price review for an entry that no longer matches its domain fails with a message instead of storing a cost.
+  - Delete removes the monitoring entry together with its to-do item.
+  - The admin page no longer turns on the Smarty debug console.
+
+  Refs: RSRMID-3179
+
 ## 30.15.17 (2026-12-08)
 
 ### Bug Fixes
