@@ -1,3 +1,28 @@
+## 30.15.17 (2026-12-08)
+
+### Bug Fixes
+
+* **CNIC Admin Config Addon:** domain expiry sync covers each domain once and reports every failure 
+  - Domains are synced in order of their id, batch after batch, so a large sync neither skips nor repeats domains,
+    also when domains change status while it runs.
+  - A TLD-specific sync takes only domains of exactly that TLD: `.uk` no longer includes `.co.uk` domains. The
+    TLD search lists the TLDs of the registrar's active domains, IDN TLDs included.
+  - With "Sync Next Due Date" on in WHMCS, the next due date and next invoice date are corrected also for domains
+    whose expiry date is already right, as WHMCS's own domain sync does; with "Notify only" on, they are left
+    alone. A changed expiry date restarts the renewal reminders for the new term.
+  - A domain the registrar returns no valid expiry date or an error for, or whose sync fails otherwise, is listed
+    as failed with its name and written to the Activity Log; the sync goes on with the next domain.
+  - The sync completes once, after the last batch. Failures found before a cancel or an error are logged too.
+  - A slow batch is retried after 30 seconds instead of ending the sync. Cancel and a new start work at every
+    stage, and a running sync keeps the settings it was started with.
+  - A sync request without a domain or TLD, or with an unknown sync method, syncs no domain instead of all.
+  - The sync page no longer claims to continue when you leave it, and the "Force Update Expiry date" help no
+    longer says it is needed for the next due date.
+  - DNS Zone Management describes external zones correctly: zones without a domain in your CentralNic Reseller
+    account.
+
+  Refs: RSRMID-3178
+
 ## 30.15.16 (2026-12-08)
 
 ### Upgrade Notes
