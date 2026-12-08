@@ -1,3 +1,61 @@
+## 30.15.16 (2026-12-08)
+
+### Upgrade Notes
+
+* **CNIC Migration Addon:** The Domain Migrator's settings take effect again with this release: emails to
+admins and clients ("Send mails to admins", "Send mails to clients"), "Log activity" and "Renew
+if expired". Check them under System Settings > Addon Modules > CNIC Migrator before the next
+renewals run.
+
+Refs: RSRMID-3177
+
+
+### Bug Fixes
+
+* **CNIC Admin Config Addon:** no longer offer TPP Wholesale in Domain Expiry Sync 
+
+  TPP Wholesale is deprecated, and its registrar module is WHMCS' own, which the addon's tools
+  aren't checked against. Domain Expiry Sync now offers the CentralNic Reseller, Internet.bs and
+  Moniker registrar modules only.
+
+  Refs: RSRMID-3177
+* **CNIC Migration Addon:** apply the addon's settings again 
+
+  Since v27.0.0 the Migrator read none of its settings: no emails to admins or clients, no logs,
+  and "Renew if expired" had no effect, so expired domains were migrated instead of renewed. The
+  settings are applied again.
+* **CNIC Migration Addon:** premium check, mapping order, emails and the Migrate button 
+  - Premium domains: the addon asks the gaining registrar's module whether the domain is premium
+    there, with that registrar's own settings, whether or not premium domains are turned on in
+    WHMCS. A regular domain that is premium at the gaining registrar isn't migrated. With premium
+    domains on, migrations to Internet.bs and Moniker no longer fail on this check. A premium domain
+    is transferred to CentralNic Reseller at its current premium transfer price, confirmed with the
+    transfer; before, the renewal price was sent.
+  - Where several mappings apply, the most specific one wins on every database: one for the TLD
+    before one for all TLDs, then one for the registrar before one for all registrars. Depending on
+    the database collation, a mapping for all TLDs could win before. Upcoming Migrations no longer
+    lists domains whose mapping keeps them at their registrar.
+  - Renewals of domains no mapping applies to are left to WHMCS: no admin email, no log entry. If
+    the mapping lookup fails, the renewal goes ahead at the current registrar.
+  - The transfer gets the domain's additional fields (TLD-specific data), and a domain that was
+    locked is locked again when its transfer fails. .uk domains are also released to the gaining
+    registrar when it is a CentralNic Reseller wrapper registrar (cnic1, cnic2, ...).
+  - A failed transfer is no longer sent a second time to registrar modules other than ours.
+  - The Logs tab records the migration cases also with "Log activity" off; that setting now only
+    controls the WHMCS Activity Log.
+  - Admin emails no longer contain the registrars' settings (credentials among them) or the EPP
+    code, and WHMCS notifications carry the migration's status data only. With "None" as a
+    mapping's email template, the client gets no email. WHMCS' "Domain Renewal Failed" email is
+    suppressed only while the started transfer is pending.
+  - Migrate and the Bulk Migration Wizard pass the same domain data as a renewal, e.g. the premium
+    price. A domain the addon wouldn't migrate is reported as not migrated and isn't renewed.
+  - The renewal message reads "Renewal processed. Domain Migration skipped." and names the case.
+  - The Support button, which mailed diagnostic data with PHP mail(), is removed; the Documentation
+    link opens the Domain Migrator guide.
+  - TPP Wholesale is no longer offered as a gaining registrar; it can still be the losing one.
+
+  Refs: RSRMID-3177
+
 ## 30.15.15 (2026-12-07)
 
 ### Bug Fixes
