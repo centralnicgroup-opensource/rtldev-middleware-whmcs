@@ -1,3 +1,52 @@
+## 30.16.1 (2026-12-09)
+
+### Upgrade Notes
+
+* **CNIC Admin Config Addon:** Saving the default values page of the CNIC Configuration addon
+(TLD Additional Fields) used to store the first option of a dropdown as its
+default, e.g. "Individual" as .dk registrant type, even if you only changed
+another field. Such a default overrides what the cart prefills from your client's
+profile. Check your dropdown defaults and set the ones you didn't choose to
+"- no default -".
+
+Refs: RSRMID-3162
+
+
+### Bug Fixes
+
+* **CNIC Admin Config Addon:** mark required fields by their definition, remove tickbox defaults 
+
+  The default values page marks a field as required by its definition, no longer
+  by the word "required" anywhere in the field, e.g. in an option "Not required",
+  and without the extra " *" WHMCS adds; fields required only under a condition
+  keep that " *". Unticking a tickbox and saving the page now removes its default.
+
+  Refs: RSRMID-3162
+* **CNIC Admin Config Addon:** offer "- no default -" in the additional field dropdowns 
+
+  Saving a TLD's default values stored the first option of every dropdown without
+  an empty choice as default, e.g. "Individual" as .dk registrant type, also when
+  only another field was meant. That default then stopped the type being prefilled
+  from the client's data. Dropdowns now preselect only the stored default and
+  otherwise their empty choice or "- no default -"; selecting it and saving
+  removes a default. A stored default that none of the options carries stays
+  selectable, so saving the page keeps it.
+* **CNIC Registrar Module:** shorter admin dashboard widget title 
+
+  The admin dashboard widget is titled with the brand name only, without the
+  "Dashboard Widget" suffix. Its notice to install or upgrade the module names
+  the registrar again instead of showing "{ $widgetTitleWithCompany }".
+
+  Refs: RSRMID-3162
+* **CNIC Registrar Module:** show only stored defaults on the CNIC Config addon page 
+
+  The addon's default values page saves every field. The module prefilled them
+  there as in the cart, e.g. the registrant type, the language or the VAT ID of
+  the client in the admin's session, so saving the page stored those values as
+  defaults for all clients. The page now shows only the stored defaults.
+
+  Refs: RSRMID-3162
+
 # 30.16.0 (2026-12-09)
 
 ### Bug Fixes
