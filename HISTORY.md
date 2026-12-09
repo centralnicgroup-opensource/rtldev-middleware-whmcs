@@ -1,3 +1,28 @@
+## 30.15.19 (2026-12-09)
+
+### Bug Fixes
+
+* **CNIC Migration Addon:** mark the transfers it starts 
+
+  The gaining registrar gets the Migrator's transfers marked, so the CentralNic
+  Reseller module sends no manual renewal notice for them and leaves their due
+  dates as the Migrator set them.
+
+  Refs: RSRMID-3241
+* **CNIC Registrar Module:** due dates of a transfer without renewal follow the expiry date 
+
+  Transfers that add no year (.uk, .at, .ch, ...) left the next due date one
+  year after the order, which can be after the domain's expiry date: the module
+  returned the due dates from TransferSync, which WHMCS ignores. Once such a
+  transfer has completed, the next due and invoice dates follow the expiry date
+  at the registry, unless WHMCS' "Sync Next Due Date" did that already, the
+  client paid for the transfer itself (domain add-ons left out) or the Domain
+  Migrator moved the domain. The notice to renew the domain by hand comes only
+  when the client paid for the transfer; when the registrar charges for a
+  transfer the client paid nothing for, you get a cost notice instead.
+
+  Refs: RSRMID-3241
+
 ## 30.15.18 (2026-12-08)
 
 ### Bug Fixes
