@@ -1,3 +1,44 @@
+# 30.16.0 (2026-12-09)
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** a wrapper's admin notifications follow the wrapper's settings 
+
+  When a notification came without the notification setting, e.g. the missing
+  premium price notice, the cnic registrar's "Incident Notification Mode" was
+  used even for a domain of a cnicN wrapper. Now the setting of the registrar the
+  domain belongs to is used, and cnic's only if that registrar has none saved.
+
+  Refs: RSRMID-3180
+* **CNIC Registrar Module:** name a missing curl extension in the requirement check 
+
+  The module checked only for the openssl and json PHP extensions, so without curl
+  it failed on its first API call instead of naming the missing extension. The
+  check now covers curl, json and openssl and names the missing ones.
+
+  Refs: RSRMID-3180
+* **CNIC Registrar Module:** run the transfer pre-check for .biz domains 
+
+  The pre-check before a transfer order listed .bin instead of .biz, so a .biz
+  transfer was ordered without checking the domain's transfer status first.
+
+  Refs: RSRMID-3180
+
+
+### Features
+
+* **CNIC Registrar Module:** resend or cancel a pending incoming transfer from the admin area 
+
+  A domain in Pending Transfer now offers "Resend Transfer Approval Email" and
+  "Cancel Transfer" on its admin domain page while CNR still processes the
+  transfer. The resend isn't offered for .be and .eu, nor for a transfer between
+  two CNR accounts; if CNR sent no approval email for the transfer, it says so.
+  After a cancel, once CNR reports the transfer as failed, the domain transfer sync
+  sets the domain to Cancelled and sends the client WHMCS' "Domain Transfer
+  Failed" email, as for any failed transfer.
+
+  Refs: RSRMID-3180
+
 ## 30.15.19 (2026-12-09)
 
 ### Bug Fixes

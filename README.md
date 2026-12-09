@@ -45,7 +45,7 @@ WHMCS registrar modules and domain management addons for **Team Internet Group P
 | Moniker                       | `moniker`       | ![maintained](https://img.shields.io/badge/MAINTAINED-green.svg) | [📦 Download](https://github.com/centralnicgroup-opensource/rtldev-middleware-whmcs/raw/refs/heads/main/whmcs-moniker-registrar-latest.zip)            | [📘 Docs](https://support.moniker.com/hc/en-gb/articles/24649624856349-WHMCS-Registrar-Module) |
 | TPP Wholesale                 | `tppwregistrar` | ![deprecated](https://img.shields.io/badge/DEPRECATED-red.svg)   | [📦 Download](https://github.com/centralnicgroup-opensource/rtldev-middleware-whmcs/raw/refs/heads/main/whmcs-tpp-registrar-latest.zip) (last version) | [📘 Docs](https://www.tppwholesale.com.au/whmcs/)                                              |
 
-**`*` Wrapper modules** — `cnic1`, `cnic2`, and any additional `cnicN` wrappers allow running multiple CentralNic Reseller accounts or brand variants side by side within one WHMCS installation. Install each wrapper by extracting the archive so the resulting path is `modules/registrars/cnicX`. If extracted elsewhere, the module will not be detected by WHMCS.
+**`*` Wrapper modules** — `cnic1`, `cnic2`, and any additional `cnicN` wrappers allow running multiple CentralNic Reseller accounts or brand variants side by side within one WHMCS installation. Install each wrapper by extracting the archive into the root folder of your WHMCS installation: the archive contains `modules/registrars/cnicX`, so the module lands in the right place. Extracted anywhere else, WHMCS does not detect the module. A wrapper needs the activated `cnic` registrar module.
 
 > **TPP Wholesale** was deprecated on **March 12, 2026** and is no longer maintained. A replacement module is now shipped with WHMCS. Please report any issues directly to WHMCS.
 
@@ -79,7 +79,7 @@ For the latest features and fixes, see the [Release Notes](https://github.com/ce
 ### Quick Start
 
 1. [Download the latest bundle](https://github.com/centralnicgroup-opensource/rtldev-middleware-whmcs/raw/main/whmcs-cnic-bundle.zip).
-2. Extract the archive and upload the contents to your WHMCS `/modules` directory.
+2. Extract the archive into the root folder of your WHMCS installation (the folder that contains `configuration.php`). The archive contains `modules/`, `resources/` and the other folders in their place.
 3. Follow the [Installation Guide](https://support.centralnicreseller.com/hc/en-gb/sections/13438422570781-WHMCS) to complete setup.
 4. Enable and configure modules and addons through the WHMCS admin interface.
 
