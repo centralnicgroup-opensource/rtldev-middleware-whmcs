@@ -1,3 +1,47 @@
+## 30.16.2 (2026-12-10)
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** no client details in the additional fields in the admin area 
+
+  When an admin adds an order, the additional domain fields were prefilled
+  with the details of the client the admin last used "Login as Client" for,
+  e.g. that client's VAT ID and .dk registrant type, whatever client the order
+  was for. In the admin area the fields now get the defaults of an unknown
+  client, as for a guest: WHMCS doesn't tell the module the order's client
+  there.
+
+  The CNIC Config addon's Traditional Configuration export, which runs in the
+  admin area, therefore contains only the configured defaults and standard
+  values, not the details of the client in the session.
+
+  Refs: RSRMID-3251
+  Refs: RSRMID-3249
+* **CNIC Registrar Module:** no warnings in the additional fields without client details 
+
+  Without a client in the session, with a failed client lookup or with a client
+  language that is not one of the WHMCS locales, building the additional domain
+  fields raised "Undefined array key" warnings for the language, country and
+  registrant type. The country field is now prefilled only when the client's
+  country is known; the language and registrant type keep their standard values.
+
+  Refs: RSRMID-3246
+* **CNIC Registrar Module:** preselect English in language fields without a client language 
+
+  The standard language was set in lower case ("en"), while the options are
+  upper case ("EN"), so no option was selected and the dropdown showed the
+  first one, e.g. Bulgarian for the .eu registrant language. It is now matched
+  against the options like the client's language.
+
+  Refs: RSRMID-3246
+* **CNIC Registrar Module:** preselect the shop language for guests in the additional fields 
+
+  Language fields, e.g. the .eu registrant language, follow the language the
+  shop is shown in. Guests didn't get it, as the language was only read for a
+  logged-in client.
+
+  Refs: RSRMID-3252
+
 ## 30.16.1 (2026-12-09)
 
 ### Upgrade Notes
