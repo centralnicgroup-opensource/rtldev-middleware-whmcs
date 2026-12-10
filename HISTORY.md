@@ -1,3 +1,47 @@
+## 30.17.1 (2026-12-10)
+
+### Bug Fixes
+
+* **CNIC Admin Config Addon:** no error when saving additional fields without changes 
+
+  Saving the additional fields of a TLD without any change says "No changes
+  made." as information, instead of reporting "Failed to save fields." as an
+  error.
+
+  Refs: RSRMID-3247
+* **CNIC Admin Config Addon:** show DNS records, zone names and error details as plain text 
+
+  DNS records and zone names from the API are shown as plain text in the DNS
+  zones list and the records dialog, so a record value with markup, such as
+  a TXT record, can't run script in the admin area. The error details of the
+  event list and the Traditional PHP dialog of the additional fields are shown
+  as plain text too.
+
+  Refs: RSRMID-3247
+* **CNIC Admin Config Addon:** show save results in view, not at the top of the page 
+
+  The pages of the CNIC Configuration addon show their results, such as a
+  saved form, a validation message or an error, at the top right of the
+  screen, below the admin header, wherever the page is scrolled to. Before,
+  they appeared at the top of the page, out of view on long pages like the
+  additional fields of .dk or .fr.
+
+  - Errors and warnings stay until closed. Success and info messages fade
+    out after 5 seconds, but not while the pointer or the keyboard focus is
+    on them, nor while the browser tab is hidden.
+  - Each page shows one current result: a newer one replaces the previous
+    one, so a retried action leaves no contradicting message. Switching the
+    registrar, starting a new lookup, Cancel, Reset or Start over remove the
+    page's earlier messages.
+  - Messages are plain text. Registrar settings shows two API errors on two
+    lines, and the DNS records dialog shows why loading failed.
+  - Screen readers announce each message once, errors and warnings
+    assertively.
+  - The DNS zones page no longer removes its own notices, such as "no zones
+    found", when it shows a message.
+
+  Refs: RSRMID-3247
+
 # 30.17.0 (2026-12-10)
 
 ### Upgrade Notes
