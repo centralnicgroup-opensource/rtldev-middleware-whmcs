@@ -1,3 +1,78 @@
+# 30.17.0 (2026-12-10)
+
+### Upgrade Notes
+
+* **CNIC Hosting Module:** To keep the usage statistics of CNIC cPanel Hosting services
+current, turn on "Update Usage Statistics" under Configuration > System
+Settings > Automation Settings.
+
+Refs: RSRMID-3176
+
+
+### Bug Fixes
+
+* **CNIC Hosting Module:** bandwidth usage and server location in the client area 
+
+  The disk usage was stored as bandwidth usage. The bandwidth usage is now read
+  from the API's bandwidth statistics, the traffic of all protocols added up (0
+  without traffic). The server location was empty: it is now shown.
+
+  Refs: RSRMID-3176
+* **CNIC Hosting Module:** usage statistics from the WHMCS cron 
+
+  The service page showed the disk and bandwidth usage of the previous visit,
+  asked the API twice on every view, and wrote the figures to every service of
+  the server with the same domain. The usage of all accounts is now read once a
+  day by the WHMCS cron, as for other hosting modules, and written to each
+  service only; the page shows the figures of the last run. An unlimited quota is
+  stored as no limit. Accounts that couldn't be read are named in the activity
+  log, without passwords in the module log.
+* **CNIC SSL Module:** offer the stored private key and drop the prefilled CSR without one 
+
+  The client area proposed a CSR whose private key was thrown away: a client who
+  submitted it got a certificate nobody could install. It no longer proposes one.
+
+  A private key from Automatic CSR generation, or entered for the automatic
+  installation, was stored but never shown. The client area now offers it to
+  copy or download, as long as it belongs to the certificate's CSR (not after a
+  reissue with another key).
+
+  A CSR and private key generated in a configuration the client left before its
+  last step were stored with the next certificate configured in the same
+  session. Each certificate's configuration now keeps its own.
+
+  Refs: RSRMID-3176
+
+
+### Features
+
+* **CNIC Pricing Import Addon:** keep SSL products using a wrapper account as they are 
+
+  The SSL import manages the products with Registrar CNIC. A certificate class
+  whose product uses a wrapper module's account (cnic1, ...) is listed with a
+  link to that product and isn't imported: its prices stay as they are and no
+  second product with the same name is created.
+
+  Refs: RSRMID-3176
+* **CNIC SSL Module:** order certificates through the account of a wrapper registrar module 
+
+  The SSL module always used the CNR account of the cnic registrar module. The
+  product setting "Registrar" now lists the active CentralNic Reseller accounts:
+  CNIC (the cnic module, as before) and the wrapper modules such as cnic1.
+
+  A certificate is ordered through the account the product selects, and that
+  account is stored with the order: every later call for the certificate,
+  including the daily reissue reminders, uses it, also when the product's
+  Registrar is changed later or the service moves to another product.
+  Certificates ordered before the update stay with the cnic account. Existing
+  products keep CNIC.
+
+  A product whose wrapper module was deactivated keeps its Registrar, listed as
+  inactive; configuring a certificate then fails with "The registrar module
+  cnicN is required" instead of an API login error.
+
+  Refs: RSRMID-3176
+
 ## 30.16.2 (2026-12-10)
 
 ### Bug Fixes
