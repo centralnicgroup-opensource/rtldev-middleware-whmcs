@@ -1,3 +1,16 @@
+## 30.17.2 (2026-12-11)
+
+### Bug Fixes
+
+* **CNIC Registrar Module:** clean up old lookup provider suggestion settings once, wrappers included 
+
+  The lookup provider settings form deleted the leftover settings
+  "suggestions" and "suggestionsnoweighted" every time WHMCS built it, and
+  only those of registrar cnic. An upgrade step now removes them once, for
+  cnic and its wrappers; no manual step after the upgrade is needed.
+
+  Refs: RSRMID-3184
+
 ## 30.17.1 (2026-12-10)
 
 ### Bug Fixes
