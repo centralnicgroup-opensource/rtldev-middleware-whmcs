@@ -1,3 +1,14 @@
+## 30.17.3 (2026-12-24)
+
+### Bug Fixes
+
+* **Dependencies:** bump phpseclib/phpseclib from 4.0.4 to 4.0.5 
+
+  Bumps [phpseclib/phpseclib](https://github.com/phpseclib/phpseclib) from 4.0.4 to 4.0.5.
+  - [Release notes](https://github.com/phpseclib/phpseclib/releases)
+  - [Changelog](https://github.com/phpseclib/phpseclib/blob/master/CHANGELOG.md)
+  - Commits
+
 ## 30.17.2 (2026-12-11)
 
 ### Bug Fixes
